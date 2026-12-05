@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaStore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="brand-menu">
+                <div class="page-menu">
+                    <button id="sidebar-btn" class="sidebar-btn hover-cyan" type="button">≡</button>
+                </div>
+                <a class="logo hover-cyan" href="index.html"><h2>AquaStore</h2></a>
+            </div>
+            <ul>
+                <li><a class="hover-cyan" href="#destacados">Destacados</a></li>
+                <li><a class="hover-cyan" href="#features">Beneficios</a></li>
+                <li><a class="hover-cyan" href="#contact">Contacto</a></li>
+                <li><a class="cart-link hover-cyan" href="cart.html">🛒 <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a class="hover-cyan" href="catalog.html?category=fishes">Peces</a></li>
+                <li><a class="hover-cyan" href="catalog.html?category=plants">Plantas</a></li>
+                <li><a class="hover-cyan" href="catalog.html?category=accessories">Accesorios</a></li>
+                <li><a class="hover-cyan" href="catalog.html?category=food">Alimentos</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="profile-page">
+        <aside class="profile-sidebar" aria-label="Secciones del perfil">
+            <nav class="profile-nav" aria-label="Navegación del perfil">
+                <a class="profile-nav-link" href="index.html"><span aria-hidden="true">🏠</span>Inicio</a>
+                <a class="profile-nav-link is-active" id="enlace-perfil" href="#perfil"><span aria-hidden="true">👤</span>Perfil</a>
+                <a class="profile-nav-link" id="enlace-actualizar" href="#actualizar"><span aria-hidden="true">✏️</span>Actualizar información</a>
+                <a class="profile-nav-link profile-logout" href="backend/cerrar_sesion.php"><span aria-hidden="true">↪</span>Cerrar sesión</a>
+            </nav>
+        </aside>
+
+        <section class="profile-content" id="perfil" aria-label="Contenido del perfil">
+            <header class="profile-heading"><h2>Mi perfil</h2></header>
+            
+            <section class="profile-details" id="datos-perfil" aria-label="Información personal" >
+                <h3>Información personal</h3>
+                <div class="detail-card"><span>Nombre</span><strong id="nombre-perfil">Cargando…</strong></div>
+                <div class="detail-card"><span>Correo electrónico</span><strong id="correo-perfil">Cargando…</strong></div>
+                <div class="detail-card"><span>Teléfono</span><strong id="telefono-perfil">Cargando…</strong></div>
+                <div class="detail-card"><span>Fecha de nacimiento</span><strong id="fecha-perfil">Cargando…</strong></div>
+            </section>
+
+            <section class="profile-details" id="actualizar-perfil"  hidden>
+                <form class="profile-heading" id="form-actualizar-perfil">
+                    <h3>Actualizar perfil</h3>
+                    <div class="detail-card"><label for="actualizar-nombre" >Nombre</label><input type="text" id="actualizar-nombre" value="Cargando..." required></div>
+                    <div class="detail-card"><label for="actualizar-correo" >Correo electrónico</label><input type="email" id="actualizar-correo" value="Cargando..." required></div>
+                    <div class="detail-card"><label for="actualizar-telefono" >Teléfono</label><input type="tel" id="actualizar-telefono" value="Cargando..." required></div>
+                    <div class="detail-card"><label for="actualizar-fecha">Fecha de nacimiento</label><input type="text" id="actualizar-fecha" class="fecha-nacimiento" autocomplete="off" required></div>
+                    
+                    <div class="detail-card"><button type="submit" id="actualizar-btn" class="btn btn-primary">Guardar cambios</button></div>
+                </form>
+
+                <form class="profile-heading" id="form-actualizar-password">
+                    <h3>Actualizar contraseña</h3>
+                    <div class="detail-card"><label for="password-anterior">Contraseña anterior</label><input type="password" id="password-anterior"></div>
+                    <div class="detail-card"><label for="actualizar-password">Contraseña nueva</label><input type="password" id="actualizar-password"></div>
+                    <div class="detail-card"><label for="confirmar-password">Confirmar contraseña</label><input type="password" id="confirmar-password"></div>
+
+                    <div class="detail-card "><button type="submit" id="actualizar-password-btn" class="btn btn-primary">Actualizar contraseña</button></div>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <p>Contacto: aquastore@example.com</p>
+        <p>© 2026 AquaStore</p>
+    </footer>
+
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+</html>

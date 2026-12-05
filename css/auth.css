@@ -1,0 +1,98 @@
+
+.form {
+    display: flex;
+    flex-direction: column;
+    
+    width: 100%;
+    max-width: 600px;      
+    margin: 0 auto;
+    padding: 20px 30px;    
+    
+    background-color: white;
+    color: #333;
+    border-radius: 10px;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 700px;    
+    margin: 30px auto;
+    padding: 20px 40px;  
+    background-color: #1e1e2f;
+    color: white;
+    border-radius: 10px;
+}
+
+.form input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+/* Selector de fecha aislado: el resto del formulario conserva su estilo. */
+.form input.fecha-nacimiento {
+    background-color: #fff;
+    color: #333;
+    cursor: pointer;
+}
+
+.flatpickr-calendar {
+    border: 1px solid #d7dbe2;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    font-family: 'Poppins', sans-serif;
+}
+
+.flatpickr-calendar .flatpickr-day.selected,
+.flatpickr-calendar .flatpickr-day.selected:hover {
+    background: #00bcd4;
+    border-color: #00bcd4;
+}
+
+.form label {
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    margin-top: 10px;     
+    margin-bottom: 5px;
+}
+
+/* ===== ESTILOS NUEVOS: estados de validación y mensajes ===== */
+.form input.input-invalid {
+    border-color: #d62828;
+    outline-color: #d62828;
+}
+
+.form input.input-valid {
+    border-color: #198754;
+    outline-color: #198754;
+}
+
+.field-message {
+    min-height: 1.2em;
+    color: #b42318;
+    font-size: 0.85rem;
+}
+
+.password-requirements {
+    margin: 8px 0 4px;
+    padding-left: 22px;
+    color: #b42318;
+    font-size: 0.85rem;
+}
+
+.password-requirements .requirement-met {
+    color: #198754;
+}
+
+.registration-success {
+    margin: 0 0 12px;
+    color: #198754;
+    font-weight: 600;
+}
+

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>AquaStore</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+
+        <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+
+        <link rel="stylesheet" href="css/fishes.css">
+        <link rel="stylesheet" href="css/global.css">
+        <link rel="stylesheet" href="css/components.css">
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/product.css">
+    </head>
+
+    <body>
+        <header>
+            <nav class="main-nav">
+                <div class="brand-menu">
+                    <div class="page-menu">
+                        <button id="sidebar-btn" class="sidebar-btn hover-cyan" type="button"> ≡ </button>
+                    </div>
+                
+                    <a class="logo hover-cyan" href="index.html">
+                        <h2>AquaStore</h2>
+                    </a>
+                </div>
+            
+                <ul>
+                    <li><a class="hover-cyan" href="#destacados">Destacados</a></li>
+                    <li><a class="hover-cyan" href="#contact">Contacto</a></li>
+                    <li><a class="cart-link hover-cyan" href=""> 🛒 <span id="cart-count">0</span></a></li>
+                    <li><a class="hover-cyan" href="login.html">👤</a></li>
+                </ul>
+            </nav>
+        </header>
+    
+        <aside id="sidebar" class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a class="hover-cyan" href="catalog.html?category=fishes">Peces</a></li>
+                    <li><a class="hover-cyan" href="catalog.html?category=plants">Plantas</a></li>
+                    <li><a class="hover-cyan" href="catalog.html?category=accessories">Accesorios</a></li>
+                    <li><a class="hover-cyan" href="catalog.html?category=food">Alimentos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="inicio">
+            <section id="products" class="product">
+                
+                <div id="product-container" class="product-container"></div>
+            
+            </section>
+        </main>
+
+        <footer id="contact">
+            <p>Contacto: aquastore@example.com</p>
+            <p>© 2026 AquaStore</p>
+        </footer>
+
+        <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/layout.js"></script>
+        <script src="js/products.js"></script>
+        <script src="js/catalog.js"></script>
+    </body>
+
+</html>

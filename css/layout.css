@@ -1,0 +1,122 @@
+/*-------------------- Estructura general de página --------------------*/
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1;
+}
+
+/*-------------------- Main bar --------------------*/
+.main-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 30px;
+    background-color: #1e1e2f;
+    color: white;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+}
+
+.brand-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+}
+
+/*-------------------- Sidebar --------------------*/
+.sidebar-btn {
+    display: flex;
+    background-color: #1e1e2f;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.sidebar {
+    position: fixed;
+    z-index: 1;
+    top: 100px;
+    
+    width: 300px;
+    height: auto;
+    
+    background-color: #1e1e2f;
+    color: white;
+    
+    border-bottom-right-radius: 20px;
+    
+    left: -300px;
+
+    transition: left .3s;
+}
+
+.sidebar.active{
+    left: 0;
+}
+
+aside nav a{
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+aside nav ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 20px;
+}
+
+/*-------------------- Footer --------------------*/
+footer {
+    margin-top: auto;
+    padding: 25px 30px;
+    text-align: center;
+    background-color: #1e1e2f;
+    color: white;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/*-------------------- Responsive --------------------*/
+/*-------------------- Telefono --------------------*/
+@media (max-width: 600px) {
+
+}
+
+/*-------------------- Tableta --------------------*/
+@media (min-width: 601px) and (max-width: 1024px) {
+
+}
+
+/*-------------------- PC --------------------*/
+@media (min-width: 1025px) {
+
+}
