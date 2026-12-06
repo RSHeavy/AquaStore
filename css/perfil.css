@@ -132,6 +132,11 @@
     font-size: .82rem;
 }
 
+.profile-details .mensaje-exito {
+    color: #198754;
+    font-weight: 600;
+}
+
 @media (max-width: 700px) {
     .profile-page {
         grid-template-columns: minmax(150px, 34%) minmax(0, 1fr);

@@ -4,6 +4,9 @@ const datosUsuario = document.getElementById("datos-perfil");
 const enlacePerfil = document.getElementById("enlace-perfil");
 const enlaceActualizar = document.getElementById("enlace-actualizar");
 
+const mensajeActualizarPerfil = document.getElementById("mensaje-actualizar-perfil");
+const mensajePassword = document.getElementById("mensaje-actualizar-password");
+
 enlacePerfil.addEventListener("click", function(evento) {
     evento.preventDefault();
     datosUsuario.hidden = false;
@@ -16,6 +19,8 @@ enlaceActualizar.addEventListener("click", function(evento) {
     evento.preventDefault();
     datosUsuario.hidden = true;
     formActualizarPerfil.hidden = false;
+    mensajeActualizarPerfil.textContent = "";
+    mensajePassword.textContent = "";
     enlacePerfil.classList.remove("is-active");
     enlaceActualizar.classList.add("is-active");
 });
@@ -55,15 +60,18 @@ const fecha_input = document.getElementById("actualizar-fecha");
 
 const formDatos = document.getElementById("form-actualizar-perfil");
 
+
 formDatos.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+    mensajeActualizarPerfil.textContent = "";
+    mensajeActualizarPerfil.classList.remove("mensaje-exito");
     
     const datosValidos = validacionPerfil.every(([campo, comprobar]) => {
         return comprobar(campo.value);
     });
 
     if (!datosValidos) {
-        console.log("Hay datos que necesitan corregirse.");
+        mensajeActualizarPerfil.textContent = "Revisa los datos: hay campos que necesitan corregirse.";
         return;
     }
 
@@ -87,11 +95,12 @@ formDatos.addEventListener("submit", async (evento) => {
     console.log("Respuesta del servidor:", resultado);
 
     if (!respuesta.ok) {
-        console.log("El servidor rechazó los datos:", resultado.mensaje);
+        mensajeActualizarPerfil.textContent = resultado.mensaje || "No se pudieron guardar los cambios.";
         return;
     }
 
-    console.log(resultado.mensaje);
+    mensajeActualizarPerfil.textContent = resultado.mensaje || "Tu información se actualizó correctamente.";
+    mensajeActualizarPerfil.classList.add("mensaje-exito");
 
     nombre_perfil.textContent = datos.nombre;
     nombre_input.value = datos.nombre;
@@ -109,6 +118,7 @@ fecha_perfil.textContent = new Intl.DateTimeFormat("es-MX", {
     
 } catch (error) {
     console.error("No se pudo contactar al servidor:", error);
+    mensajeActualizarPerfil.textContent = "No se pudo conectar con el servidor.";
 }
 
 });
@@ -194,3 +204,79 @@ async function cargarPerfil() {
 }
 
 cargarPerfil();
+
+const formPassword = document.getElementById("form-actualizar-password");
+const passwordActualInput = document.getElementById("password-anterior");
+const passwordNuevaInput = document.getElementById("actualizar-password");
+const confirmarPasswordInput = document.getElementById("confirmar-password");
+
+formPassword.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    mensajePassword.textContent = "";
+
+    const passwordActual = passwordActualInput.value;
+    const passwordNueva = passwordNuevaInput.value;
+    const confirmarPassword = confirmarPasswordInput.value;
+
+    if (!passwordActual) {
+        mensajePassword.textContent = "Escribe tu contraseña actual.";
+        passwordActualInput.focus();
+        return;
+    }
+
+    if (!Validaciones.contrasena(passwordNueva)) {
+        mensajePassword.textContent =
+            "La contraseña nueva debe tener al menos 8 caracteres, mayúscula, minúscula, número y carácter especial.";
+        passwordNuevaInput.focus();
+        return;
+    }
+
+    if (passwordNueva !== confirmarPassword) {
+        mensajePassword.textContent = "La confirmación no coincide con la contraseña nueva.";
+        confirmarPasswordInput.focus();
+        return;
+    }
+
+    const boton = formPassword.querySelector('button[type="submit"]');
+    boton.disabled = true;
+    mensajePassword.textContent = "Actualizando contraseña…";
+
+    try {
+        const respuesta = await fetch("backend/cambiar_password.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                passwordActual,
+                passwordNueva
+            })
+        });
+
+        const textoRespuesta = await respuesta.text();
+        let resultado;
+
+        try {
+            resultado = JSON.parse(textoRespuesta);
+        } catch {
+            throw new Error(
+                "El servidor devolvió una página en vez de una respuesta válida. Revisa que backend/cambiar_password.php exista y que PHP esté funcionando."
+            );
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || "No se pudo cambiar la contraseña.");
+        }
+
+        mensajePassword.textContent = resultado.mensaje;
+        mensajePassword.classList.add("mensaje-exito");
+        formPassword.reset();
+    } catch (error) {
+        mensajePassword.textContent =
+            error.message || "No se pudo conectar con el servidor.";
+        mensajePassword.classList.remove("mensaje-exito");
+    } finally {
+        boton.disabled = false;
+    }
+});

@@ -60,7 +60,9 @@ if (formulario) {
         const valor = campo.value.trim();
 
         if (clave === "nombre" && !Validaciones.nombre(valor)) error = "Escribe tu nombre completo (máximo 50 caracteres).";
-        if (clave === "email" && !Validaciones.correo(campo.value)) console.log(campo.value);error = "Ingresa un correo electrónico válido.";
+        if (clave === "email" && !Validaciones.correo(campo.value)) {
+            error = "Ingresa un correo electrónico válido.";
+        }
         if (clave === "password") {
             const cumple = requisitos.map(([, , comprobar]) => comprobar(campo.value));
             elementosRequisitos.forEach((elemento, indice) => {
@@ -158,3 +160,4 @@ if (formulario) {
         }
     });
 }
+
