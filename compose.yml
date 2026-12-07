@@ -1,0 +1,39 @@
+services:
+  web:
+    build: ./backend
+    container_name: servidor_web_php
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: db_sistema_u4
+      DB_USER: aquastore_user
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - red_practica
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    container_name: servidor_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: db_sistema_u4
+      MYSQL_USER: aquastore_user
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - datos_mysql:/var/lib/mysql
+    networks:
+      - red_practica
+    restart: unless-stopped
+
+networks:
+  red_practica:
+
+volumes:
+  datos_mysql:

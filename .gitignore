@@ -1,0 +1,6 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+
+# Excepciones para plantillas de configuración
+!.env.example
