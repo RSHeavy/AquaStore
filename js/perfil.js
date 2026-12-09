@@ -1,8 +1,11 @@
 const formActualizarPerfil = document.getElementById("actualizar-perfil");
 const datosUsuario = document.getElementById("datos-perfil");
+const favoritos = document.getElementById("favoritos");
 
 const enlacePerfil = document.getElementById("enlace-perfil");
 const enlaceActualizar = document.getElementById("enlace-actualizar");
+const enlaceFavoritos = document.getElementById("enlace-favoritos");
+const listaFavoritos = document.getElementById("favoritos-list");
 
 const mensajeActualizarPerfil = document.getElementById("mensaje-actualizar-perfil");
 const mensajePassword = document.getElementById("mensaje-actualizar-password");
@@ -13,6 +16,7 @@ enlacePerfil.addEventListener("click", function(evento) {
     formActualizarPerfil.hidden = true;
     enlacePerfil.classList.add("is-active");
     enlaceActualizar.classList.remove("is-active");
+    enlaceFavoritos.classList.remove("is-active");
 });
 
 enlaceActualizar.addEventListener("click", function(evento) {
@@ -22,7 +26,82 @@ enlaceActualizar.addEventListener("click", function(evento) {
     mensajeActualizarPerfil.textContent = "";
     mensajePassword.textContent = "";
     enlacePerfil.classList.remove("is-active");
+    enlaceFavoritos.classList.remove("is-active");
     enlaceActualizar.classList.add("is-active");
+});
+
+enlaceFavoritos.addEventListener("click", function(evento) {
+    evento.preventDefault();
+    datosUsuario.hidden = true;
+    formActualizarPerfil.hidden = true;
+    favoritos.hidden = false;
+    cargarFavoritos();
+
+    enlacePerfil.classList.remove("is-active");
+    enlaceActualizar.classList.remove("is-active");
+    enlaceFavoritos.classList.add("is-active");
+});
+
+// Busca los favoritos del usuario y dibuja sus productos.
+async function cargarFavoritos() {
+    listaFavoritos.innerHTML = "<p>Cargando favoritos...</p>";
+
+    try {
+        const respuesta = await fetch("backend/favoritos.php", { credentials: "same-origin" });
+        const resultado = await respuesta.json();
+
+        if (respuesta.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+        if (!respuesta.ok) throw new Error(resultado.mensaje || "No se pudieron cargar los favoritos.");
+
+        if (resultado.favoritos.length === 0) {
+            listaFavoritos.innerHTML = "<p>Aún no tienes productos en tus favoritos.</p>";
+            return;
+        }
+
+        listaFavoritos.innerHTML = resultado.favoritos.map((favorito) => {
+            const detalle = product.find((item) => item.id === Number(favorito.id_producto));
+            const nombre = detalle ? detalle.name : `Producto #${favorito.id_producto}`;
+            const imagen = detalle ? detalle.image : "";
+            const precio = detalle ? `$ ${detalle.price.toFixed(2)} MXN` : "";
+
+            return `
+                <article class="favorito-card">
+                    ${imagen ? `<img src="${imagen}" alt="${nombre}">` : ""}
+                    <div><h4>${nombre}</h4><p>${precio}</p></div>
+                    <button class="btn quitar-favorito" type="button" data-id="${favorito.id_producto}">
+                        Quitar
+                    </button>
+                </article>
+            `;
+        }).join("");
+    } catch (error) {
+        listaFavoritos.innerHTML = `<p>${error.message || "No se pudo conectar con el servidor."}</p>`;
+    }
+}
+
+// Quita un producto desde la lista del perfil.
+listaFavoritos.addEventListener("click", async (evento) => {
+    const boton = evento.target.closest(".quitar-favorito");
+    if (!boton) return;
+
+    boton.disabled = true;
+    try {
+        const respuesta = await fetch("backend/favoritos.php", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ id_producto: Number(boton.dataset.id) })
+        });
+        const resultado = await respuesta.json();
+        if (!respuesta.ok) throw new Error(resultado.mensaje || "No se pudo quitar el favorito.");
+        cargarFavoritos();
+    } catch (error) {
+        alert(error.message || "No se pudo conectar con el servidor.");
+        boton.disabled = false;
+    }
 });
 
 const campoFechaNacimiento = document.getElementById("actualizar-fecha");

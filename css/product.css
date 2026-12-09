@@ -28,6 +28,16 @@
     object-fit: contain;
 }
 
+.add-to-favorites {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .product-card:hover {
     transform: translateY(-5px);
 }

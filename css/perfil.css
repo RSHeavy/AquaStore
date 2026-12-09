@@ -137,6 +137,49 @@
     font-weight: 600;
 }
 
+.favoritos-list {
+    display: grid;
+    gap: 12px;
+}
+
+.favorito-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #29293e;
+}
+
+.favorito-card img {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.favorito-card div {
+    flex: 1;
+}
+
+.favorito-card h4,
+.favorito-card p {
+    margin: 0;
+}
+
+.favorito-card h4 {
+    font-size: 1rem;
+}
+
+.favorito-card p {
+    color: #b7bfd7;
+}
+
+.favorito-card button {
+    flex: 0 0 auto;
+}
+
 @media (max-width: 700px) {
     .profile-page {
         grid-template-columns: minmax(150px, 34%) minmax(0, 1fr);
