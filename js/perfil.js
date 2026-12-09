@@ -14,6 +14,7 @@ enlacePerfil.addEventListener("click", function(evento) {
     evento.preventDefault();
     datosUsuario.hidden = false;
     formActualizarPerfil.hidden = true;
+    favoritos.hidden = true;
     enlacePerfil.classList.add("is-active");
     enlaceActualizar.classList.remove("is-active");
     enlaceFavoritos.classList.remove("is-active");
@@ -23,6 +24,7 @@ enlaceActualizar.addEventListener("click", function(evento) {
     evento.preventDefault();
     datosUsuario.hidden = true;
     formActualizarPerfil.hidden = false;
+    favoritos.hidden = true;
     mensajeActualizarPerfil.textContent = "";
     mensajePassword.textContent = "";
     enlacePerfil.classList.remove("is-active");

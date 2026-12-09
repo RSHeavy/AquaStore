@@ -1,12 +1,20 @@
 const campoFechaNacimiento = document.getElementById("fecha-nacimiento");
 
 if (campoFechaNacimiento && window.flatpickr) {
+    const hoy = new Date();
+
+    const mayorEdad = new Date(hoy);
+    mayorEdad.setFullYear(mayorEdad.getFullYear() - 18);
+
+    const noMayores90 = new Date(hoy);
+    noMayores90.setFullYear(hoy.getFullYear() - 90);
     flatpickr(campoFechaNacimiento, {
         locale: "es",
         altInput: true,
         altFormat: "d/m/Y",
         dateFormat: "Y-m-d",
-        maxDate: "today",
+        maxDate: mayorEdad,
+        minDate: noMayores90,
         disableMobile: true
     });
 }
